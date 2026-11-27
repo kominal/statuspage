@@ -1,87 +1,247 @@
 {
-	"openapi": "3.0.0",
-	"paths": {
-		"/status/groups": {
-			"get": {
-				"operationId": "StatusController_readGroups",
-				"parameters": [],
-				"responses": {
-					"200": {
-						"description": "",
-						"content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Group" } } } }
-					}
-				},
-				"tags": ["status"]
-			}
-		},
-		"/status/groups/{groupSlug}/projects": {
-			"get": {
-				"operationId": "StatusController_readProjects",
-				"parameters": [{ "name": "groupSlug", "required": true, "in": "path", "schema": { "type": "string" } }],
-				"responses": {
-					"200": {
-						"description": "",
-						"content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Project" } } } }
-					}
-				},
-				"tags": ["status"]
-			}
-		},
-		"/status/groups/{groupSlug}/projects/{projectSlug}/checks": {
-			"get": {
-				"operationId": "StatusController_readChecks",
-				"parameters": [
-					{ "name": "groupSlug", "required": true, "in": "path", "schema": { "type": "string" } },
-					{ "name": "projectSlug", "required": true, "in": "path", "schema": { "type": "string" } }
-				],
-				"responses": {
-					"200": {
-						"description": "",
-						"content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Check" } } } }
-					}
-				},
-				"tags": ["status"]
-			}
-		}
-	},
-	"info": { "title": "Core", "description": "", "version": "1.0.0", "contact": {} },
-	"tags": [],
-	"servers": [{ "url": "/api/core", "description": "Current installation" }],
-	"components": {
-		"securitySchemes": { "bearer": { "scheme": "bearer", "bearerFormat": "JWT", "type": "http" } },
-		"schemas": {
-			"Group": {
-				"type": "object",
-				"properties": {
-					"slug": { "type": "string" },
-					"name": { "type": "string" },
-					"description": { "type": "string" },
-					"status": { "type": "string", "enum": ["ONLINE", "DEGRADED", "OFFLINE"] }
-				},
-				"required": ["slug", "name", "status"]
-			},
-			"Project": {
-				"type": "object",
-				"properties": {
-					"slug": { "type": "string" },
-					"name": { "type": "string" },
-					"description": { "type": "string" },
-					"status": { "type": "string", "enum": ["ONLINE", "DEGRADED", "OFFLINE"] }
-				},
-				"required": ["slug", "name", "status"]
-			},
-			"Check": {
-				"type": "object",
-				"properties": {
-					"slug": { "type": "string" },
-					"name": { "type": "string" },
-					"description": { "type": "string" },
-					"status": { "type": "string", "enum": ["ONLINE", "DEGRADED", "OFFLINE"] },
-					"latencies": { "type": "array", "items": { "type": "number" } },
-					"data": { "type": "object" }
-				},
-				"required": ["slug", "name", "status", "latencies", "data"]
-			}
-		}
-	}
+  "openapi": "3.0.0",
+  "paths": {
+    "/status/groups": {
+      "get": {
+        "operationId": "StatusController_readGroups",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Group"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": ["status-http"],
+        "x-operation-name": "readGroups"
+      }
+    },
+    "/status/groups/{groupSlug}/projects": {
+      "get": {
+        "operationId": "StatusController_readProjects",
+        "parameters": [
+          {
+            "name": "groupSlug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Project"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": ["status-http"],
+        "x-operation-name": "readProjects"
+      }
+    },
+    "/status/groups/{groupSlug}/projects/{projectSlug}/checks": {
+      "get": {
+        "operationId": "StatusController_readChecks",
+        "parameters": [
+          {
+            "name": "groupSlug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "projectSlug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Check"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": ["status-http"],
+        "x-operation-name": "readChecks"
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "HealthController_readHealth",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": ["health-http"],
+        "x-operation-name": "readHealth"
+      }
+    }
+  },
+  "info": {
+    "title": "Core",
+    "description": "",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "/api/core",
+      "description": "Current installation"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "Group": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ONLINE", "DEGRADED", "OFFLINE"]
+          }
+        },
+        "required": ["slug", "name", "status"]
+      },
+      "Project": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ONLINE", "DEGRADED", "OFFLINE"]
+          }
+        },
+        "required": ["slug", "name", "status"]
+      },
+      "CheckHistoryEntry": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "latency": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ONLINE", "DEGRADED", "OFFLINE"]
+          }
+        },
+        "required": ["time", "latency", "status"]
+      },
+      "HealthServiceStatus": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ONLINE", "DEGRADED", "OFFLINE"]
+          }
+        },
+        "required": ["name", "status"]
+      },
+      "Check": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["ONLINE", "DEGRADED", "OFFLINE"]
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckHistoryEntry"
+            }
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthServiceStatus"
+            }
+          }
+        },
+        "required": ["slug", "name", "status", "history", "services"]
+      }
+    }
+  }
 }

@@ -1,0 +1,23 @@
+{
+  "name": "statuspage",
+  "version": "1.0.0",
+  "description": "Kominal Statuspage: public status page with HTTP and health checks.",
+  "type": "commonjs",
+  "scripts": {
+    "update": "git pull && npm install --force && npm run install:all",
+    "install:all": "npm run install:backend-core && npm run install:frontend-app",
+    "install:backend-core": "npm --prefix backend-core install --force",
+    "install:frontend-app": "npm --prefix frontend-app install --force",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "eslint": "^10.5.0",
+    "prettier": "^3.8.4",
+    "typescript": "^6.0.3"
+  }
+}

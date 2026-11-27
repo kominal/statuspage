@@ -1,42 +1,10 @@
-import { ValidationPipe } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
-import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { json } from 'express';
-import { writeFileSync } from 'fs';
-import { exit } from 'process';
+import { bootstrap } from '@kominal/common-nestjs';
+import { Logger } from '@nestjs/common';
 import { AppModule } from './app.module';
-import { ErrorFilter } from './helpers/exception-filter';
-import { CustomLogger } from './helpers/logger';
-import { SwaggerAppModule } from './swagger-app.module';
+import { StatuspageModule } from './statuspage.module';
 
-process.on('uncaughtException', (exception) => {
-	console.log(exception);
+// The status page is public and has no authenticated route, so it starts without OIDC settings.
+void bootstrap(AppModule, [StatuspageModule], true, true, { requireOidc: false }).catch((error: unknown) => {
+  new Logger('Bootstrap').error(error instanceof Error ? (error.stack ?? error.message) : String(error));
+  process.exit(1);
 });
-
-export async function bootstrap(): Promise<void> {
-	const app = await NestFactory.create(process.env.GENERATE_SWAGGER ? SwaggerAppModule : AppModule, {
-		logger: new CustomLogger(),
-		cors: { origin: '*' },
-	});
-	app.useGlobalPipes(new ValidationPipe());
-	app.useGlobalFilters(new ErrorFilter());
-	app.enableCors();
-	app.use(json({ limit: '8mb' }));
-
-	const config = new DocumentBuilder()
-		.setTitle('Core')
-		.addServer('/api/core', 'Current installation')
-		.addBearerAuth() //
-		.build();
-
-	const document = SwaggerModule.createDocument(app, config);
-	SwaggerModule.setup('api', app as any, document);
-
-	if (process.env.GENERATE_SWAGGER) {
-		writeFileSync('swagger.json', JSON.stringify(document));
-		exit(0);
-	} else {
-		await app.listen(3000);
-	}
-}
-bootstrap();

@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+coverage
+.angular
+.nx
+package-lock.json
+*.min.*
+swagger.json
