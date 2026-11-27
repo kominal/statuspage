@@ -1,0 +1,21 @@
+<header class="mx-auto flex min-h-14 w-full max-w-[960px] items-center justify-between gap-4 px-4">
+  <a routerLink="/" class="text-color flex items-center gap-2 no-underline" data-testid="header-home">
+    <img src="/images/icon.svg" height="24" width="24" alt="" />
+    <span class="text-lg font-semibold">Status</span>
+  </a>
+  <div class="flex items-center gap-1" role="group" [attr.aria-label]="'simple.language' | translate">
+    @for (language of languages; track language) {
+      <button
+        type="button"
+        class="cursor-pointer rounded px-2 py-1 text-sm uppercase hover:bg-neutral-100 dark:hover:bg-neutral-700"
+        [class.font-bold]="languageService.language() === language"
+        [class.text-muted-color]="languageService.language() !== language"
+        [attr.aria-pressed]="languageService.language() === language"
+        [attr.data-testid]="'language-' + language"
+        (click)="languageService.use(language)"
+      >
+        {{ language }}
+      </button>
+    }
+  </div>
+</header>

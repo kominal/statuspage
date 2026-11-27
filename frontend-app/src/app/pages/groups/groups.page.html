@@ -1,0 +1,19 @@
+@if (groups().error === 'unavailable') {
+  <app-load-error />
+}
+@if (groups().value; as groups) {
+  @if (overall(); as overall) {
+    <div class="card flex-row! items-center gap-4" data-testid="overall">
+      <app-status-icon [status]="overall" />
+      <h1 class="m-0 text-xl font-semibold" [class]="presentation[overall].text">{{ 'overall.' + overall | translate }}</h1>
+    </div>
+  }
+  @for (group of groups; track group.slug) {
+    <a [routerLink]="['/', group.slug]" class="block no-underline" [attr.data-testid]="'group-' + group.slug">
+      <app-status-card class="transition-shadow hover:shadow-md" [status]="group.status" [name]="group.name" [description]="group.description" />
+    </a>
+  } @empty {
+    <div class="card text-muted-color">{{ 'empty.groups' | translate }}</div>
+  }
+  <span class="text-muted-color text-center text-xs">{{ 'simple.refreshHint' | translate }}</span>
+}

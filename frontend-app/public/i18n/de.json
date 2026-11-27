@@ -1,0 +1,45 @@
+{
+  "title": {
+    "groups": "Status",
+    "projects": "Projekte",
+    "checks": "Prüfungen",
+    "notFound": "Nicht gefunden"
+  },
+  "status": {
+    "ONLINE": "Online",
+    "DEGRADED": "Beeinträchtigt",
+    "OFFLINE": "Offline"
+  },
+  "overall": {
+    "ONLINE": "Alle Systeme laufen",
+    "DEGRADED": "Einige Systeme sind beeinträchtigt",
+    "OFFLINE": "Einige Systeme sind nicht erreichbar"
+  },
+  "simple": {
+    "back": "Zurück",
+    "overview": "Übersicht",
+    "language": "Sprache",
+    "services": "Dienste",
+    "refreshHint": "Die Anzeige aktualisiert sich jede Minute."
+  },
+  "empty": {
+    "groups": "Es sind keine Gruppen eingerichtet.",
+    "projects": "Diese Gruppe enthält keine Projekte.",
+    "checks": "Für dieses Projekt sind keine Prüfungen eingerichtet."
+  },
+  "latency": {
+    "title": "Antwortzeit der letzten 3 Stunden",
+    "average": "Durchschnitt",
+    "max": "Maximum",
+    "noAnswer": "keine Antwort",
+    "noData": "Noch keine Messwerte"
+  },
+  "error": {
+    "unavailable": "Der Status kann gerade nicht geladen werden. Die Seite versucht es jede Minute erneut.",
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "text": "Diese Seite gibt es nicht oder nicht mehr.",
+      "action": "Zur Übersicht"
+    }
+  }
+}

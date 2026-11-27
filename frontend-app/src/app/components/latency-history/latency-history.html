@@ -1,0 +1,15 @@
+@if (bars().length > 0) {
+  <div class="flex h-16 items-end justify-end gap-px" data-testid="latency-bars">
+    @for (bar of bars(); track bar.time) {
+      <div class="max-w-3 min-w-0 grow rounded-t-sm" [class]="bar.color" [style.height.%]="bar.height" [attr.title]="(bar.time | date: 'HH:mm') + ' · ' + (bar.latency > 0 ? bar.latency + ' ms' : ('latency.noAnswer' | translate))"></div>
+    }
+  </div>
+  <div class="text-muted-color flex flex-wrap justify-between gap-x-4 text-xs">
+    <span>{{ 'latency.title' | translate }}</span>
+    @if (max() > 0) {
+      <span>{{ 'latency.average' | translate }} {{ average() }} ms · {{ 'latency.max' | translate }} {{ max() }} ms</span>
+    }
+  </div>
+} @else {
+  <span class="text-muted-color text-xs">{{ 'latency.noData' | translate }}</span>
+}

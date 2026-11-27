@@ -1,0 +1,11 @@
+<div class="flex items-center gap-4">
+  <app-status-icon [status]="status()" />
+  <div class="flex min-w-0 grow flex-col gap-1">
+    <h2 class="text-color m-0 truncate text-lg font-semibold">{{ name() }}</h2>
+    @if (description(); as description) {
+      <span class="text-muted-color">{{ description }}</span>
+    }
+  </div>
+  <span class="shrink-0 font-semibold" [class]="presentation().text" data-testid="status-label">{{ presentation().label | translate }}</span>
+</div>
+<ng-content />

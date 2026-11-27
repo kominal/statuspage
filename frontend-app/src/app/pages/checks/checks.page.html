@@ -1,0 +1,27 @@
+@if (checks().error === 'notFound') {
+  <app-not-found-page class="p-0!" />
+} @else {
+  <a [routerLink]="['/', groupSlug()]" class="text-primary flex items-center gap-2 self-start font-semibold no-underline" data-testid="back"><i class="fas fa-arrow-left" aria-hidden="true"></i>{{ 'simple.back' | translate }}</a>
+  @if (checks().error === 'unavailable') {
+    <app-load-error />
+  }
+  @if (checks().value; as checks) {
+    @for (check of checks; track check.slug) {
+      <app-status-card [status]="check.status" [name]="check.name" [description]="check.description" [attr.data-testid]="'check-' + check.slug">
+        <app-latency-history [history]="check.history" />
+        @if (check.services.length > 0) {
+          <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0" [attr.aria-label]="'simple.services' | translate">
+            @for (service of check.services; track service.name) {
+              <li class="flex items-center gap-2" data-testid="service">
+                <app-status-icon [status]="service.status" [small]="true" />
+                <span class="text-color">{{ service.name }}</span>
+              </li>
+            }
+          </ul>
+        }
+      </app-status-card>
+    } @empty {
+      <div class="card text-muted-color">{{ 'empty.checks' | translate }}</div>
+    }
+  }
+}

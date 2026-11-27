@@ -1,0 +1,45 @@
+{
+  "title": {
+    "groups": "Status",
+    "projects": "Projects",
+    "checks": "Checks",
+    "notFound": "Not found"
+  },
+  "status": {
+    "ONLINE": "Online",
+    "DEGRADED": "Degraded",
+    "OFFLINE": "Offline"
+  },
+  "overall": {
+    "ONLINE": "All systems are running",
+    "DEGRADED": "Some systems are degraded",
+    "OFFLINE": "Some systems are unreachable"
+  },
+  "simple": {
+    "back": "Back",
+    "overview": "Overview",
+    "language": "Language",
+    "services": "Services",
+    "refreshHint": "This page refreshes every minute."
+  },
+  "empty": {
+    "groups": "No groups have been set up.",
+    "projects": "This group has no projects.",
+    "checks": "No checks have been set up for this project."
+  },
+  "latency": {
+    "title": "Response time of the last 3 hours",
+    "average": "Average",
+    "max": "Maximum",
+    "noAnswer": "no answer",
+    "noData": "No measurements yet"
+  },
+  "error": {
+    "unavailable": "The status cannot be loaded right now. The page tries again every minute.",
+    "notFound": {
+      "title": "Page not found",
+      "text": "This page does not exist or no longer exists.",
+      "action": "Go to the overview"
+    }
+  }
+}

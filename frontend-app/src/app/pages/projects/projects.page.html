@@ -1,0 +1,17 @@
+@if (projects().error === 'notFound') {
+  <app-not-found-page class="p-0!" />
+} @else {
+  <a routerLink="/" class="text-primary flex items-center gap-2 self-start font-semibold no-underline" data-testid="back"><i class="fas fa-arrow-left" aria-hidden="true"></i>{{ 'simple.overview' | translate }}</a>
+  @if (projects().error === 'unavailable') {
+    <app-load-error />
+  }
+  @if (projects().value; as projects) {
+    @for (project of projects; track project.slug) {
+      <a [routerLink]="['/', groupSlug(), project.slug]" class="block no-underline" [attr.data-testid]="'project-' + project.slug">
+        <app-status-card class="transition-shadow hover:shadow-md" [status]="project.status" [name]="project.name" [description]="project.description" />
+      </a>
+    } @empty {
+      <div class="card text-muted-color">{{ 'empty.projects' | translate }}</div>
+    }
+  }
+}
